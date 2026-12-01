@@ -4,11 +4,11 @@
     "code-review@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/code-review/0120fb83da5d",
-        "version": "0120fb83da5d",
+        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/code-review/1.0.1",
+        "version": "1.0.1",
         "installedAt": "2025-12-28T03:19:16.402Z",
-        "lastUpdated": "2026-09-02T18:31:15.503Z",
-        "gitCommitSha": "f3f1519a1b518a6880d78a54c68b7d13b6121dba"
+        "lastUpdated": "2026-10-27T22:29:18.996Z",
+        "gitCommitSha": "f8c5e7a1dcb71b10cb74586224b5401f3de5db28"
       }
     ],
     "typescript-lsp@claude-plugins-official": [
@@ -35,21 +35,21 @@
     "frontend-design@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/frontend-design/0120fb83da5d",
-        "version": "0120fb83da5d",
+        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+        "version": "1.1.1",
         "installedAt": "2026-01-25T05:40:38.055Z",
-        "lastUpdated": "2026-09-02T18:31:15.502Z",
-        "gitCommitSha": "f3f1519a1b518a6880d78a54c68b7d13b6121dba"
+        "lastUpdated": "2026-10-27T22:29:18.995Z",
+        "gitCommitSha": "f8c5e7a1dcb71b10cb74586224b5401f3de5db28"
       }
     ],
     "playground@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/playground/0120fb83da5d",
-        "version": "0120fb83da5d",
+        "installPath": "/Users/roasbeef/.claude/plugins/cache/claude-plugins-official/playground/d9e78ca5fbf5",
+        "version": "d9e78ca5fbf5",
         "installedAt": "2026-02-18T01:46:30.602Z",
-        "lastUpdated": "2026-09-02T18:31:15.503Z",
-        "gitCommitSha": "f3f1519a1b518a6880d78a54c68b7d13b6121dba"
+        "lastUpdated": "2026-12-01T01:22:05.122Z",
+        "gitCommitSha": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938"
       }
     ],
     "gh-cli@trailofbits": [
