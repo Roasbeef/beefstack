@@ -267,6 +267,7 @@ in a repo that has none. The section below says what they set up.
 | `herdr` | Terminal multiplexer control for coding agents |
 | `skill-creator` | Meta-skill for writing new skills |
 | `codify` | Turn an agent misbehavior or a correction into a hook, CLAUDE.md rule, or skill |
+| `socratic-tutor` | Teach, quiz, or drill a topic to mastery by questioning: diagnostic, skill map with levels 0-5, spaced review, final assessment (from [Jane Street](https://github.com/janestreet/agent_skills)) |
 
 ## How a repository is run
 
