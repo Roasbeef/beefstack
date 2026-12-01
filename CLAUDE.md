@@ -144,6 +144,43 @@ grep; plain text search can stay grep. In projects with `sgconfig.yml`, run
 trailing commas on multi-line calls and structured logs, matching indentation
 on open/close parens).
 
+# git-cow
+
+Use `git cow` in place of `git worktree` on an APFS volume: same arguments,
+but the files are copy-on-write, so a new worktree takes almost no disk and
+brings its ignored files (build output) along. `git worktree list` and `remove` work on what
+it makes. If `git-cow` isn't on `PATH`, use plain `git worktree`.
+
+```
+git cow add ../my-feature -b my-feature   # a linked worktree
+git cow list
+git cow remove ../my-feature
+git-cow copy <template> <dest>            # an independent repository
+```
+
+- **`add` is for people working in parallel, `copy` is for sandboxes.** A linked
+  worktree shares the source's `.git`, so hooks and config written there reach
+  it. Give untrusted code a `copy` of a clean, host-made template, which has its
+  own `.git`. A `copy` also carries any secrets the template holds.
+- **`add` refuses a dirty source** (exit 2): commit first, and don't stash, since
+  the stash stack is shared across worktrees. Exit 3 means `--require-cow` found
+  no copy-on-write support.
+- **`add` carries ignored files, not untracked ones.** Build output comes
+  along; the source's untracked files are removed from the new worktree, so a
+  later `git add -A` there cannot pick them up and `remove` works without
+  `--force`. Pass `--untracked` to carry them too.
+- **Every command refuses (exit 2) when `GIT_DIR`, `GIT_WORK_TREE`,
+  `GIT_INDEX_FILE` or `GIT_COMMON_DIR` is set**, because those would point it
+  at another repository. Unset them rather than working around the refusal.
+- **Check the directory before you run it.** Pass `git -C <repo> cow ...`, or
+  confirm with `git rev-parse --show-toplevel`, because `add` acts on whichever
+  repository the working directory is in. Don't run `git worktree prune` in a
+  shared repository to clean up after yourself; remove the one worktree you made.
+- This doesn't replace a harness's own isolated-worktree option, such as a
+  sub-agent's `isolation: "worktree"`. Keep using those as they are.
+
+Details: `~/gocode/src/github.com/roasbeef/git-cow/README.md`.
+
 # Hunk
 
 Hunk does line-level staging and non-interactive rebase (squash, drop,
