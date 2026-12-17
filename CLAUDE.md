@@ -127,7 +127,7 @@ personal, or emotional exchanges, keep to plain prose.
 # Git & PRs
 - Don't include "Generated with Claude Code" or "Co-Authored-By: Claude" in commit messages or PR bodies.
 - Don't add any AI attribution footers to commits or PRs.
-- When creating a new branch or worktree, never include "claude" in the name.
+- When creating a new branch or worktree, never include "claude" or "codex" in the name, and never use a tool-named prefix such as `claude/` or `codex/`. Pick a name that describes the work.
 
 # Sandbox TLS Fix
 
