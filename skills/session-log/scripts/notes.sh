@@ -3,7 +3,10 @@
 #
 #   notes.sh root    Print the notes directory for the current tree.
 #   notes.sh init    Create the notes directory and keep it out of git.
-#   notes.sh status  Print a short summary of the notes, or nothing.
+#   notes.sh status [--full]
+#                    Print a one-line-per-plan summary of the notes, or
+#                    nothing. --full adds each plan's next step and open
+#                    questions, and the handoff baseline.
 #
 # The notes live in .notes/ at the top of the working tree. Each git
 # worktree gets its own, which matches one body of work per branch. The
@@ -70,7 +73,8 @@ legacy_notice() {
 }
 
 cmd_status() {
-	local dir plan slug steps done total next head open
+	local full=0 dir plan slug steps done total next head open
+	[ "${1:-}" = "--full" ] && full=1
 	dir=$(notes_root)
 
 	if [ ! -d "$dir" ]; then
@@ -82,9 +86,13 @@ cmd_status() {
 	legacy_notice "$dir" | sed 's/^/  /'
 
 	if [ -f "$dir/next.md" ]; then
-		head=$(grep -m1 '^Baseline:' "$dir/next.md" ||
-			grep -m1 '^#' "$dir/next.md")
-		echo "  Handoff: ${head:0:160}"
+		if [ "$full" = 1 ]; then
+			head=$(grep -m1 '^Baseline:' "$dir/next.md" ||
+				grep -m1 '^#' "$dir/next.md")
+			echo "  Handoff: ${head:0:160}"
+		else
+			echo "  Handoff: next.md"
+		fi
 	fi
 
 	for plan in "$dir"/plans/*.md; do
@@ -100,6 +108,7 @@ cmd_status() {
 		next=$(grep -m1 -E '^[[:space:]]*- \[ \]' <<<"$steps" |
 			sed -E 's/^[[:space:]]*- \[ \] ?//')
 		echo "  Plan $slug: $done/$total steps done"
+		[ "$full" = 1 ] || continue
 		[ -n "$next" ] && echo "    Next: ${next:0:160}"
 
 		# Open questions are the plan's current blockers; the notebook
@@ -123,9 +132,9 @@ cmd_status() {
 case "${1:-status}" in
 root) notes_root ;;
 init) cmd_init ;;
-status) cmd_status ;;
+status) cmd_status "${2:-}" ;;
 *)
-	echo "usage: notes.sh root|init|status" >&2
+	echo "usage: notes.sh root|init|status [--full]" >&2
 	exit 2
 	;;
 esac

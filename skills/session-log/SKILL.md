@@ -33,7 +33,8 @@ the next session should start. Keep each fact in one of them.
 `scripts/notes.sh` holds the mechanical parts. `notes.sh init` creates the
 directory and adds `.notes/` to the repository's `info/exclude`, which every
 worktree shares, so no tracked file changes. `notes.sh status` prints the
-summary the SessionStart hook shows. Orient first, then run `init` before
+compact summary the SessionStart hook shows (one line per plan); `--full`
+adds each plan's next step and open questions. Orient first, then run `init` before
 the first write in a tree.
 
 ```bash
@@ -45,7 +46,7 @@ NOTES=$(~/.claude/skills/session-log/scripts/notes.sh init)
 The first action after a compaction, and when a fresh session continues
 earlier work.
 
-1. Run `notes.sh status`. If it reports nothing and there is no `.notes/`,
+1. Run `notes.sh status --full`. If it reports nothing and there is no `.notes/`,
    say there is no record for this tree and suggest `plan`. If it reports
    legacy `.sessions/` files, import them (below) before anything else.
 2. Read `next.md` if it exists, every plan with `status: active`, and the
