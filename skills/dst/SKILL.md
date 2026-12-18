@@ -213,7 +213,8 @@ its mode, and say so in the commit.
 ## 9. Other layers
 
 The DST is one layer. Add the others when the audit shows they are missing
-or hollow, using `references/judges.md`:
+or hollow, using `references/judges.md` (and `/verify-system` for Lean, TLA+, P and
+Goose models tied to the code):
 
 - a property test that drives the state machine directly with the same
   oracle (`rapid` state-machine actions);
